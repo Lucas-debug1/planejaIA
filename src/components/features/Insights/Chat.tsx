@@ -35,7 +35,7 @@ export function Chat({ simulationId }: ChatProps) {
     <div className="mt-2">
       <Divider />
       <h3 className="text-foreground mb-3 text-sm font-semibold">
-        💬 Converse com o educador financeiro
+        Converse com o educador financeiro
       </h3>
 
       {messages.length > 0 && (

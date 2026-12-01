@@ -85,12 +85,6 @@ Regras:
   - "unfeasible": saldo negativo superior a 20% do valor da economia mensal necessária`
 }
 
-/**
- * Desafio 2 — Conversando com o Educador Financeiro.
- * Monta um prompt de acompanhamento incluindo o contexto da simulação
- * e o histórico da conversa, para que a IA responda perguntas do usuário
- * mantendo coerência com o diagnóstico já gerado.
- */
 export function buildFollowUpPrompt(
   simulation: SimulationRecord,
   history: ConversationMessage[],

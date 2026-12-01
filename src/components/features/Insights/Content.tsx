@@ -59,7 +59,7 @@ export function Content({ insight }: ContentProps) {
       <section className="flex flex-col gap-2">
         <div className="flex flex-col items-start gap-2 sm:flex-row">
           <span className="text-foreground text-sm font-semibold">
-            🎯 Viabilidade da Meta
+            Viabilidade da Meta
           </span>
           {status && (
             <span
@@ -73,27 +73,27 @@ export function Content({ insight }: ContentProps) {
       </section>
 
       <section>
-        <SectionTitle>💰 Diagnóstico Financeiro</SectionTitle>
+        <SectionTitle>Diagnóstico Financeiro</SectionTitle>
         <Paragraph>{insight.diagnosis.content}</Paragraph>
       </section>
 
       <section>
-        <SectionTitle>📋 Sugestões Práticas</SectionTitle>
+        <SectionTitle>Sugestões Práticas</SectionTitle>
         <OrderedList items={insight.suggestions.items} />
       </section>
 
       <section>
-        <SectionTitle>💡 Como Aumentar sua Renda</SectionTitle>
+        <SectionTitle>Como Aumentar sua Renda</SectionTitle>
         <OrderedList items={insight.extraIncome.items} />
       </section>
 
       <section>
-        <SectionTitle>🏦 Sugestões de Investimento</SectionTitle>
+        <SectionTitle>Sugestões de Investimento</SectionTitle>
         <OrderedList items={insight.investment.items} />
       </section>
 
       <section>
-        <SectionTitle>🚀 Mensagem Final</SectionTitle>
+        <SectionTitle>Mensagem Final</SectionTitle>
         <Paragraph>{insight.motivation.content}</Paragraph>
       </section>
     </div>

@@ -1,19 +1,12 @@
-// Função serverless da Vercel: fica entre o navegador e a API do Gemini.
-// A chave (GEMINI_API_KEY) existe só aqui no servidor, nunca vai para o navegador.
-
-// Modelos tentados em ordem. Se o primeiro estiver sobrecarregado (503), cai para o próximo.
 const MODELS = ['gemini-flash-latest', 'gemini-flash-lite-latest']
 
 const RETRYABLE_STATUS = [429, 500, 502, 503, 504]
-// Cada "rodada" tenta todos os modelos, um depois do outro, sem insistir no mesmo.
-// Modelo sobrecarregado (503) dificilmente melhora em 1s, então já passa para o próximo.
 const MAX_ROUNDS = 2
 const ROUND_DELAY_MS = 1000
 const GEMINI_TIMEOUT_MS = 25_000
 
 const MAX_PROMPT_CHARS = 20_000
 
-// Limite simples por IP (melhor esforço: a memória é por instância da função)
 const RATE_LIMIT_MAX = 20
 const RATE_LIMIT_WINDOW_MS = 60_000
 const hits = new Map<string, { count: number; resetAt: number }>()
@@ -39,11 +32,9 @@ function isRateLimited(ip: string) {
   entry.count += 1
   return entry.count > RATE_LIMIT_MAX
 }
-
-// Aceita só chamadas vindas do próprio site (e localhost em desenvolvimento)
 function isAllowedOrigin(request: Request) {
   const origin = request.headers.get('origin')
-  if (!origin) return true // chamadas same-origin do navegador podem vir sem Origin
+  if (!origin) return true 
 
   const host = new URL(origin).hostname
   const requestHost = request.headers.get('host')?.split(':')[0]
@@ -108,7 +99,6 @@ async function generate(apiKey: string, prompt: string, asJson: boolean) {
         console.warn(`[gemini] ${model} falhou (rodada ${round}):`, String(error))
 
         if (!retryable) throw error
-        // Falha temporária: segue direto para o próximo modelo, sem esperar
       }
     }
 
@@ -156,7 +146,6 @@ export async function POST(request: Request) {
     const text = await generate(apiKey, prompt, body.json === true)
     return json({ text })
   } catch (error) {
-    // O motivo real fica só nos logs do servidor; o navegador recebe mensagem genérica
     console.error('[gemini] falha definitiva:', String(error))
     const status = error instanceof UpstreamError && error.status === 429 ? 429 : 503
     return json({ error: 'A IA está indisponível no momento. Tente novamente.' }, status)

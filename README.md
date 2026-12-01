@@ -8,7 +8,7 @@ Projeto desenvolvido como desafio de código da trilha **"Desenvolvendo Seu Educ
 
 1. A pessoa usuária preenche um formulário em etapas com renda, gastos fixos, dívidas e uma meta financeira (nome, valor e prazo).
 2. Os dados são salvos no `localStorage` do navegador — não há backend nem banco de dados.
-3. Na página de resultado, um prompt estruturado é montado com os dados da simulação e enviado para a API do **Google Gemini**.
+3. Na página de resultado, um prompt estruturado é montado com os dados da simulação e enviado para a função serverless `/api/gemini`, que chama a API do **Google Gemini** sem expor a chave no navegador.
 4. A IA retorna um diagnóstico em JSON (viabilidade da meta, análise do orçamento, sugestões, ideias de renda extra, sugestões de investimento e uma mensagem motivacional), que é exibido de forma amigável na tela.
 5. Estados de carregamento (skeleton) e erro (com botão de tentar novamente) são tratados, e chamadas duplicadas à API são evitadas.
 
@@ -26,6 +26,14 @@ Projeto desenvolvido como desafio de código da trilha **"Desenvolvendo Seu Educ
 - lucide-react (ícones)
 - react-loading-skeleton
 - API do Google Gemini (`gemini-flash-latest`)
+
+## Configuração
+
+1. Gere uma chave no [Google AI Studio](https://aistudio.google.com/apikey).
+2. Local: copie `.env.example` para `.env.local` e preencha `GEMINI_API_KEY`, depois `npm install` e `npm run dev`.
+3. Vercel: em *Settings → Environment Variables*, crie `GEMINI_API_KEY` (Production e Preview) e faça um novo deploy.
+
+A chave não usa o prefixo `VITE_`, então fica só no servidor e não vai para o JavaScript do navegador.
 
 ## Como testar o fluxo principal
 
@@ -49,7 +57,9 @@ src/
 ├── data/                         # Configuração do formulário e montagem dos prompts de IA
 ├── hooks/                        # useTheme, useSimulationStorage, useInsight, useConversation
 ├── pages/                        # Páginas de formulário, resultado e histórico
-├── services/                     # Integração HTTP com a API do Gemini
+├── services/                     # Cliente que chama /api/gemini
+api/
+└── gemini.ts                     # Função serverless (Vercel): chave, retry e fallback de modelo
 ├── styles/theme.css              # Tokens de cor (tema claro/escuro)
 └── utils/                        # Máscara/parse de moeda, cálculo de economia mensal
 ```
